@@ -34,3 +34,18 @@ def filter_results(results, selected_chapter):
             print(result)
 
 filter_results(results, "All")
+
+# show final score
+
+def show_final_score(correct, total):
+
+    if total == 0:
+        print("No questions were answered.")
+        return 
+
+    incorrect = total-correct
+    percentage = round((correct/total)*100)
+
+    print("\n--- FINAL SCORE ---")
+    print(f"Correct: {correct}/{total} ({percentage}%)")
+    print(f"Incorrect: {incorrect}")
