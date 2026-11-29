@@ -75,3 +75,75 @@ def add_flashcard():
             "answer": answer})
 
     print("Flashcard successfully saved!")
+
+#Edit a flashcard
+def edit_flashcard():
+    cards = load_flashcard()
+
+    if not cards:
+        print("No flashcards available.")
+        return
+
+    print("\nEdit a flashcard")
+
+    for chapter in cards:
+        print(chapter)
+
+    chapter = input("Enter chapter: ").strip()
+
+    while chapter not in cards:
+        print("Invalid chapter.")
+        chapter = input("Enter chapter: ").strip()
+
+    for number, card in enumerate(cards[chapter], start=1):
+        print(f"{number}. {card['question']}")
+
+    choice = input("Enter flashcard number: ").strip()
+
+    while not choice.isdigit() or not 1 <= int(choice) <= len(cards[chapter]):
+        print("Invalid flashcard number.")
+        choice = input("Enter flashcard number: ").strip()
+
+    card = cards[chapter][int(choice) - 1]
+
+    question = input("Enter new question: ").strip()
+
+    while question == "":
+        print("Question cannot be empty.")
+        question = input("Enter new question: ").strip()
+
+    answer = input("Enter new correct answer: ").strip()
+
+    while answer == "":
+        print("Answer cannot be empty.")
+        answer = input("Enter new correct answer: ").strip()
+
+    confirm = input("Save changes? (y/n): ").strip().lower()
+
+    if confirm != "y":
+        print("Changes cancelled.")
+        return
+
+    card["question"] = question
+    card["answer"] = answer
+
+    try:
+        with open("data/flashcards.csv", "w", newline="", encoding="utf-8") as file:
+            writer = csv.DictWriter(
+                file,
+                fieldnames=["chapter", "question", "answer"]
+            )
+            writer.writeheader()
+
+            for chapter in cards:
+                for card in cards[chapter]:
+                    writer.writerow({
+                        "chapter": chapter,
+                        "question": card["question"],
+                        "answer": card["answer"]
+                    })
+
+        print("Flashcard successfully updated!")
+
+    except OSError:
+        print("Could not save flashcards.")
