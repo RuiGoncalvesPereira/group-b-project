@@ -7,7 +7,7 @@
 import csv
 from pathlib import Path
 
-Fields = ["topic", "question", "answer"]
+Fields = ["chapter", "question", "answer"]
 
 def load_flashcard(filename=Path("./data/flashcards.csv")):
     try:
