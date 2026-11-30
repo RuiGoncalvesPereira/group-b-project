@@ -161,4 +161,17 @@ def choose_chapter(flashcards):
             print('No chapters available.')
             return None
 
-    
+# Choose a valid chapter
+
+def choose_chapter(chapters):
+    print('Choose a chapter:')
+    for i in range(len(chapters)):
+        print(f'{i + 1}. {chapters[i]}')
+    while True:
+        choice = input('Chapter number: ').strip()
+        for i in range(len(chapters)):
+            if choice == str(i + 1):
+                return chapters[i]
+        print('Invalid selection. Please try again')
+
+
