@@ -145,3 +145,20 @@ if __name__ == "__main__":
     from pprint import pprint
     cards = load_flashcard()
     pprint(cards)
+
+# ======================================
+# Author: Dahye Kim
+# created on Mon/30/11/2026
+# ======================================
+
+def choose_chapter(flashcards):
+    chapters = []
+    for card in flashcards:
+        chapter = card['chapter']
+        if chapter not in chapters:
+            chapters.append(chapter)
+        if len(chapters) == 0:
+            print('No chapters available.')
+            return None
+
+    
