@@ -31,23 +31,16 @@ def load_flashcard(filename=Path("./data/flashcards.csv")):
         print(f"Could not retrive flashcards {e}")
         return {}
 
-if __name__ == "__main__":
-    from pprint import pprint
-    cards = load_flashcard()
-    pprint(cards)
-
-
 # Add flashcard
-import csv
 
 def add_flashcard():
     print("\nAdd a new flashcard")
-    
+
     chapter=input("Enter chapter: ").strip()
 
     while chapter=="":
         print("Chapter cannot be empty.")
-        chapter=input("Enter chapter:").strip() 
+        chapter=input("Enter chapter:").strip()
 
     question=input("Enter chapter: ").strip()
 
@@ -147,3 +140,8 @@ def edit_flashcard():
 
     except OSError:
         print("Could not save flashcards.")
+
+if __name__ == "__main__":
+    from pprint import pprint
+    cards = load_flashcard()
+    pprint(cards)
