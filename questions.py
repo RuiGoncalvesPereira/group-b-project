@@ -174,4 +174,11 @@ def choose_chapter(chapters):
                 return chapters[i]
         print('Invalid selection. Please try again')
 
+# Select only the chosen chapter
 
+def get_chapter_cards(flashcards, chapter):
+    selected = []
+    for card in flashcards:
+        if card['chapter'] == chapter:
+            selected.append(card)
+    return selected
