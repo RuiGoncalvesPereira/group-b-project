@@ -42,7 +42,7 @@ def add_flashcard():
         print("Chapter cannot be empty.")
         chapter=input("Enter chapter:").strip()
 
-    question=input("Enter chapter: ").strip()
+    question=input("Add question").strip()
 
     while question == "":
         print("Question cannot be empty.")
