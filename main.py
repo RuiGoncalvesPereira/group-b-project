@@ -4,8 +4,18 @@
 # Created on Thu 26/11/2026
 # =============================================
 
-import sys
+from questions import add_flashcard, edit_flashcard
 
+def manage_flashcards():
+    while True:
+        choice = (input("=== Manage Flashcards ==\n1. Add Flashcards\n2. Edit Flashcards \n3. Back to menu \nYour input: "))
+        match choice:
+                    case "1":
+                        add_flashcard()
+                    case "2":
+                        edit_flashcard()
+                    case "3":
+                        return
 
 def main():
 
@@ -18,7 +28,7 @@ def main():
             case "2":
                 print("choice 2")
             case "3":
-                print("choice 3")
+                manage_flashcards()
             case "4":
                 print("Good bye!")
                 return
