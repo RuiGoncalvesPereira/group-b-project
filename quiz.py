@@ -24,12 +24,12 @@ print(result)
 def review_mistakes(mistakes):
 
     print("\n--- REVIEW YOUR MISTAKES ---")
-
-if len(mistakes) == 0:
+    
+    if len(mistakes) == 0:
     print("No mistakes to review.")
-
-else:
-     for item in mistakes:
+    
+    else:
+    for item in mistakes:
             print("\nQuestion:")
             print(item["question"])
             print(f"Your answer: {item['user_answer']}")
