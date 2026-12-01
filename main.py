@@ -1,6 +1,6 @@
 # =============================================
 # main.py
-# Author(s): Rui Goncalves Pereira
+# Author(s): Amanuel Isaak, Rui Goncalves Pereira
 # Created on Thu 26/11/2026
 # =============================================
 
