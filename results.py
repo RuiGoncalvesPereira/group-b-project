@@ -17,6 +17,39 @@ results = [
 def get_date(result):
     return result["completed_at"]
 
+def choose_score_filter():
+    chapters = []
+
+    for result in results:
+        if result["chapter"] not in chapters:
+            chapters.append(result["chapter"])
+
+    while True:
+        print("=== Filter Past Scores ==\n1. All chapters")
+
+        for number, chapter in enumerate(chapters, start=2):
+            print(f"{number}. {chapter}")
+
+        #to print back to menu last
+        last_option = len(chapters) + 2 
+        print(f"{last_option}. Back to menu")
+
+        choice = input("Your input: ").strip()
+
+        match choice:
+            case "1":
+                filter_results(results, "All")
+            case _ if choice == str(back_number):
+                return
+            case _: 
+                if choice.isdigit() and 2 <= int(choice < last_option):
+                    chapter = chapters[int(choice) -2]
+                    filter_results(results, chapter)
+                else:
+                    print("Invalid choice")
+            
+                
+
 def filter_results(results, selected_chapter):
     filtered_results = []
 
