@@ -16,6 +16,10 @@ def load_flashcard(filename=Path("./data/flashcards.csv")):
             if reader.fieldnames is None:
                print("The file is empty")
                return {}
+            required = {"chapter", "questions", "answer"}
+            if not required.issubset(reader.fieldnames):
+                print("CSV needs chapter, questions, and answer columns.")
+                return {}
             if Fields is None:
                 print("There're not any fields avaliable")
                 return {}
@@ -141,17 +145,12 @@ def edit_flashcard():
     except OSError:
         print("Could not save flashcards.")
 
-if __name__ == "__main__":
-    from pprint import pprint
-    cards = load_flashcard()
-    pprint(cards)
-
 # ======================================
 # Author: Dahye Kim
 # created on Mon/30/11/2026
 # ======================================
 
-def choose_chapter(flashcards):
+def choose_flashcards(flashcards):
     chapters = []
     for card in flashcards:
         chapter = card['chapter']
@@ -159,10 +158,9 @@ def choose_chapter(flashcards):
             chapters.append(chapter)
         if len(chapters) == 0:
             print('No chapters available.')
-            return None
+            return
 
 # Choose a valid chapter
-
 def choose_chapter(chapters):
     print('Choose a chapter:')
     for i in range(len(chapters)):
@@ -182,3 +180,9 @@ def get_chapter_cards(flashcards, chapter):
         if card['chapter'] == chapter:
             selected.append(card)
     return selected
+
+
+if __name__ == "__main__":
+    from pprint import pprint
+    cards = load_flashcard()
+    pprint(cards)
