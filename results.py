@@ -67,8 +67,6 @@ def filter_results(results, selected_chapter):
         for result in filtered_results:
             print(result)
 
-filter_results(results, "All")
-
 # show final score
 
 def show_final_score(correct, total):

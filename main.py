@@ -5,6 +5,7 @@
 # =============================================
 
 from questions import add_flashcard, edit_flashcard
+from results import filter_results
 
 def manage_flashcards():
     while True:
@@ -28,7 +29,7 @@ def main():
             case "1":
                 print("choice 1")
             case "2":
-                print("choice 2")
+                filter_results()
             case "3":
                 manage_flashcards()
             case "4":
