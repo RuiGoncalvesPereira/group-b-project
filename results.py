@@ -42,7 +42,7 @@ def choose_score_filter():
             case _ if choice == str(last_option):
                 return
             case _: 
-                if choice.isdigit() and 2 <= int(choice < last_option):
+                if choice.isdigit() and 2 <= int(choice) < last_option:
                     chapter = chapters[int(choice) -2]
                     filter_results(results, chapter)
                 else:
