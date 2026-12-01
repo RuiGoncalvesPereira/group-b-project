@@ -4,14 +4,26 @@
 # Created on Thu 26/11/2026
 # =============================================
 
-def main():
-    while True:
-        print("=== Flashcard Quiz ===")
-        print("1. Start Quiz") 
-        print("2. View Past Scores") 
-        print("3. Manage Flashcards")
-        print("4. Quit")
+import sys
 
+
+def main():
+
+    while True:
+        choice = (input("=== Flashcard Quiz ==\n1. Start Quiz\n2. View Past Scores \n3. Manage Flashcards \n4. Quit \nYour input: "))
+
+        match choice:
+            case "1":
+                print("choice 1")
+            case "2":
+                print("choice 2")
+            case "3":
+                print("choice 3")
+            case "4":
+                print("Good bye!")
+                return
+            case _:
+                print("Invalid choice")
 
 if __name__ == "__main__":
     main()
