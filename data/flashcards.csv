@@ -1,4 +1,51 @@
 chapter,question,answer
-Python basics,Which keyword defines a function?,def
+Geography,What is the capital of France?,Paris
+Geography,What is the largest ocean on Earth?,Pacific Ocean
+Geography,Which continent is Egypt primarily located in?,Africa
+Geography,What is the highest mountain above sea level?,Mount Everest
 Geography,What is the capital of Switzerland?,Bern
-History, When is Swiss national day, 1st of August
+History,In which year did World War II end?,1945
+History,Who was the first person to walk on the Moon?,Neil Armstrong
+History,Which ancient civilization built the pyramids at Giza?,Ancient Egyptians
+History,In which year did the Berlin Wall fall?,1989
+History,Which ancient Roman city was buried by Mount Vesuvius in AD 79?,Pompeii
+Science,What is the chemical symbol for gold?,Au
+Science,What force attracts objects toward Earth?,Gravity
+Science,What gas do plants absorb during photosynthesis?,Carbon dioxide
+Science,What is the chemical formula for water?,H2O
+Science,What is the hardest naturally occurring mineral on the Mohs scale?,Diamond
+Mathematics,What is 12 multiplied by 8?,96
+Mathematics,How many degrees are in a right angle?,90
+Mathematics,What is the square root of 144?,12
+Mathematics,What is 25 percent of 200?,50
+Mathematics,How many sides does a hexagon have?,6
+Technology,What does CPU stand for?,Central Processing Unit
+Technology,What does HTML stand for?,HyperText Markup Language
+Technology,Which two digits are used in the binary number system?,0 and 1
+Technology,What does USB stand for?,Universal Serial Bus
+Technology,What does URL stand for?,Uniform Resource Locator
+Animals,What is the largest living land animal?,African bush elephant
+Animals,What is the fastest land animal?,Cheetah
+Animals,How many legs does a spider have?,8
+Animals,What is a young frog in its aquatic larval stage called?,Tadpole
+Animals,Which mammals are capable of sustained powered flight?,Bats
+Space,Which planet is known as the Red Planet?,Mars
+Space,What is the largest planet in our solar system?,Jupiter
+Space,What is the name of our galaxy?,Milky Way
+Space,Which star is closest to Earth?,The Sun
+Space,Which planet is closest to the Sun?,Mercury
+Sports,How many players does a football team start with on the field in standard association football?,11
+Sports,In which sport is a shuttlecock used?,Badminton
+Sports,How many rings are in the Olympic symbol?,5
+Sports,In which sport is the term slam dunk used?,Basketball
+Sports,What is the standard distance of a marathon in kilometers?,42.195
+Food and Drink,Which fruit is the main ingredient in guacamole?,Avocado
+Food and Drink,Which country is traditionally associated with sushi?,Japan
+Food and Drink,What ingredient gives traditional hummus its main base?,Chickpeas
+Food and Drink,Which spice is made from the dried stigmas of a crocus flower?,Saffron
+Food and Drink,What type of pastry is used to make a traditional baklava?,Filo pastry
+Human Body,Which organ pumps blood around the body?,Heart
+Human Body,What is the largest organ of the human body by surface area?,Skin
+Human Body,How many bones are in the typical adult human skeleton?,206
+Human Body,Which organs filter blood to produce urine?,Kidneys
+Human Body,What is the longest bone in the human body?,Femur
