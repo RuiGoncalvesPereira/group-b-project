@@ -25,13 +25,6 @@ def review_mistakes(mistakes):
 
     print("\n--- REVIEW YOUR MISTAKES ---")
 
-mistakes = []
-mistakes.append({
-     "question": question,
-    "user_answer": user_answer,
-    "correct_answer": answer
-})
-
 if len(mistakes) == 0:
     print("No mistakes to review.")
 
