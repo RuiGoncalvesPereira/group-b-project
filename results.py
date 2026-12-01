@@ -62,6 +62,7 @@ def filter_results(results, selected_chapter):
 
     if not filtered_results:
         print("No results.")
+        return
     else:
         for result in filtered_results:
             print(result)
