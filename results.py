@@ -39,7 +39,7 @@ def choose_score_filter():
         match choice:
             case "1":
                 filter_results(results, "All")
-            case _ if choice == str(back_number):
+            case _ if choice == str(last_option):
                 return
             case _: 
                 if choice.isdigit() and 2 <= int(choice < last_option):
