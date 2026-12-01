@@ -16,6 +16,8 @@ def manage_flashcards():
                         edit_flashcard()
                     case "3":
                         return
+                    case _:
+                        print("Invalid choice")
 
 def main():
 
