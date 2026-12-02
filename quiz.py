@@ -42,5 +42,25 @@ def review_mistakes(mistakes):
 
 # Show quiz progress 
 
-def show_progress(position, total):
-     print(f'Question {position} of {total}')
+def run_quiz(questions):
+    total = len(questions)
+    score = 0
+    number = 1
+
+for question in questions:
+    print('Question ' + str(number) + ' of ' + str(total))
+    print(question[0])
+
+    answer = input('Your answer: ')
+    while answer.strip() == '':
+        print('Please enter an answer.')
+        answer = input('Your answer: ')
+
+    if answer.strip().lower() == question[1].lower():
+        score = score + 1
+
+    number = number + 1
+
+print('Quiz finished!')
+print('Your result: ' + str(score) + ' / ' + str(total))
+
