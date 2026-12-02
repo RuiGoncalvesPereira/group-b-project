@@ -4,21 +4,8 @@
 # Created on Thu 26/11/2026
 # =============================================
 
-from questions import add_flashcard, edit_flashcard
-from results import choose_score_filter
-
-def manage_flashcards():
-    while True:
-        choice = (input("=== Manage Flashcards ==\n1. Add Flashcards\n2. Edit Flashcards \n3. Back to menu \nYour input: "))
-        match choice:
-                    case "1":
-                        add_flashcard()
-                    case "2":
-                        edit_flashcard()
-                    case "3":
-                        return
-                    case _:
-                        print("Invalid choice")
+from questions import manage_flashcards
+from results import view_past_scores
 
 def main():
 
@@ -29,7 +16,7 @@ def main():
             case "1":
                 print("choice 1")
             case "2":
-                choose_score_filter()
+                view_past_scores()
             case "3":
                 manage_flashcards()
             case "4":

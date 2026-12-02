@@ -13,6 +13,41 @@ results = [
     {"chapter": "Math", "percentage": 60, "completed_at": "2026-11-20T10:00:00"}
 ]
 
+def view_past_scores():
+    if not results:
+        print("No results")
+        return
+
+    chapters = []
+    for result in results:
+        chapter = result["chapter"]
+        if chapter not in chapters:
+            chapters.append(chapter)
+
+    back_number = len(chapters) + 2
+
+    while True:
+        print("\n=== View Past Scores ===\n1. All chapters")
+
+        for number, chapter in enumerate(chapters, start=2):
+            print(f"{number}. {chapter}")
+
+        print(f"{back_number}. Back to menu")
+        choice = input("Your input: ").strip()
+
+        match choice:
+            case "1":
+                filter_results(results, "All")
+            case _ if choice == str(back_number):
+                return
+            case _:
+                for number, chapter in enumerate(chapters, start=2):
+                    if choice == str(number):
+                        filter_results(results, chapter)
+                        break
+                else:
+                    print("Invalid choice")
+
 
 def get_date(result):
     return result["completed_at"]
