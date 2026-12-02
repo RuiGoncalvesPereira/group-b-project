@@ -57,9 +57,8 @@ def run_attempt(chapter, cards):
     return mistakes
 
 
-def start_quiz(cards=None):
-    if cards is None:
-        cards = load_flashcard()
+def start_quiz():
+    cards = load_flashcard()
     if not cards:
         print("No questions are available.")
         return
@@ -80,14 +79,3 @@ def start_quiz(cards=None):
             return
         else:
             print("Invalid choice.")
-
-
-if __name__ == "__main__":
-    demo_cards = {
-        "Demo": [
-            {"question": "What is 2 + 2?", "answer": "4"},
-            {"question": "How many sides does a square have?", "answer": "4"},
-            {"question": "What is half of 10?", "answer": "5"},
-        ],
-    }
-    start_quiz(demo_cards)
