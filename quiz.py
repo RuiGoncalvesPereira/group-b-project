@@ -34,3 +34,13 @@ def review_mistakes(mistakes):
             print(item["question"])
             print(f"Your answer: {item['user_answer']}")
             print(f"Correct answer: {item['correct_answer']}")
+
+# ----------------------------------
+# Author: Dahye Kim
+# Created on Wed 02/12/2026
+# ----------------------------------
+
+# Show quiz progress 
+
+def show_progress(position, total):
+     print(f'Question {position} of {total}')
