@@ -29,12 +29,8 @@ def load_flashcard(filename=Path("./data/flashcards.csv")):
             if reader.fieldnames is None:
                print("The file is empty")
                return {}
-            required = {"chapter", "questions", "answer"}
-            if not required.issubset(reader.fieldnames):
-                print("CSV needs chapter, questions, and answer columns.")
-                return {}
-            if Fields is None:
-                print("There're not any fields avaliable")
+            if reader.fieldnames != Fields:
+                print("CSV needs chapter, question, and answer columns.")
                 return {}
             cards = {}
             for row in reader:
@@ -71,6 +67,10 @@ def add_flashcard():
         print("Answer cannot be empty.")
         answer = input("Enter correct answer: ").strip()
 
+    confirm = input("Save flashcard? (y/n): ").strip().lower()
+    if confirm != "y":
+        print("Flashcard not saved.")
+        return
 
     # To save flashcard in the file
     with open("data/flashcards.csv", "a", newline="") as file:
