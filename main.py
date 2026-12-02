@@ -5,6 +5,7 @@
 # =============================================
 
 from questions import manage_flashcards
+from quiz import start_quiz
 from results import view_past_scores
 
 def main():
@@ -14,7 +15,7 @@ def main():
 
         match choice:
             case "1":
-                print("choice 1")
+                start_quiz()
             case "2":
                 view_past_scores()
             case "3":

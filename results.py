@@ -4,7 +4,9 @@
 # Created on Sun 22.11.2026
 # =============================================
 
-# TODO: currently hardcoded - of which chapter do we want to find out the score? 
+import csv
+
+# TODO: currently hardcoded - of which chapter do we want to find out the score?
 
 #test results
 results = [
@@ -66,7 +68,7 @@ def choose_score_filter():
             print(f"{number}. {chapter}")
 
         #to print back to menu last
-        last_option = len(chapters) + 2 
+        last_option = len(chapters) + 2
         print(f"{last_option}. Back to menu")
 
         choice = input("Your input: ").strip()
@@ -76,14 +78,14 @@ def choose_score_filter():
                 filter_results(results, "All")
             case _ if choice == str(last_option):
                 return
-            case _: 
+            case _:
                 if choice.isdigit() and 2 <= int(choice) < last_option:
                     chapter = chapters[int(choice) -2]
                     filter_results(results, chapter)
                 else:
                     print("Invalid choice")
-            
-                
+
+
 
 def filter_results(results, selected_chapter):
     filtered_results = []
@@ -91,7 +93,7 @@ def filter_results(results, selected_chapter):
     for result in results:
         if selected_chapter == "All" or result["chapter"] == selected_chapter:
             filtered_results.append(result)
-    
+
     #sort by the newest results
     filtered_results.sort(key=get_date, reverse=True)
 
@@ -102,13 +104,25 @@ def filter_results(results, selected_chapter):
         for result in filtered_results:
             print(result)
 
-# show final score
+def save_result(chapter, correct, total):
+    percentage = round(correct / total * 100)
 
+    try:
+        with open("data/results.csv", "a", newline="", encoding="utf-8") as file:
+            writer = csv.writer(file)
+            if file.tell() == 0:
+                writer.writerow(["chapter", "completed_at", "total_questions", "correct_answers", "percentage"])
+            writer.writerow([chapter, "", total, correct, percentage])
+    except OSError:
+        print("Could not save result.")
+
+
+# show final score
 def show_final_score(correct, total):
 
     if total == 0:
         print("No questions were answered.")
-        return 
+        return
 
     incorrect = total-correct
     percentage = round((correct/total)*100)
