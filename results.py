@@ -116,3 +116,27 @@ def show_final_score(correct, total):
     print("\n--- FINAL SCORE ---")
     print(f"Correct: {correct}/{total} ({percentage}%)")
     print(f"Incorrect: {incorrect}")
+
+    # ------------------------------
+    # Author: Dahye Kim
+    # Created on 02/12/2026
+    # ------------------------------
+
+results = [['Chapter 1', '02.12.2026 09:00', 1, 5],
+    ['Chapter 2', '03.12.2026 11:30', 3, 5],]
+
+choice = input('Select an option: ')
+
+if choice == 'Past Scores':
+    if len(results) == 0:
+        print('No previous results.')
+
+    else:
+        for result in reversed(results):
+            chapter = result[0]
+            date_time = result[1]
+            correct = result[2]
+            total = result[3]
+            percent = round(correct / total * 100)
+
+            print(chapter + ' | ' + date_time + ' | ' + str(correct) + ' / ' + str(total) + ' correct | ' + str(percent) + '%')
