@@ -7,6 +7,19 @@
 import csv
 from pathlib import Path
 
+def manage_flashcards():
+    while True:
+        choice = (input("=== Manage Flashcards ==\n1. Add Flashcards\n2. Edit Flashcards \n3. Back to menu \nYour input: "))
+        match choice:
+                    case "1":
+                        add_flashcard()
+                    case "2":
+                        edit_flashcard()
+                    case "3":
+                        return
+                    case _:
+                        print("Invalid choice")
+
 Fields = ["chapter", "question", "answer"]
 
 def load_flashcard(filename=Path("./data/flashcards.csv")):
