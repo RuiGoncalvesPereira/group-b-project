@@ -73,18 +73,20 @@ def add_flashcard():
         return
 
     # To save flashcard in the file
-    with open("data/flashcards.csv", "a", newline="") as file:
+    try:
+        with open("data/flashcards.csv", "a", newline="") as file:
+            writer = csv.DictWriter(
+                file,
+                fieldnames=["chapter", "question", "answer"])
 
-         writer = csv.DictWriter(
-            file,
-            fieldnames=["chapter", "question", "answer"])
+            writer.writerow({
+                "chapter": chapter,
+                "question": question,
+                "answer": answer})
 
-         writer.writerow({
-            "chapter": chapter,
-            "question": question,
-            "answer": answer})
-
-    print("Flashcard successfully saved!")
+        print("Flashcard successfully saved!")
+    except OSError:
+        print("Could not save flashcard.")
 
 #Edit a flashcard
 def edit_flashcard():
