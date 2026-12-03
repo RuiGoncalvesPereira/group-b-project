@@ -6,6 +6,7 @@
 
 import csv
 from datetime import datetime
+from questions import load_flashcard
 
 RESULTS_FILE = "data/results.csv"
 RESULT_FIELDS = ["chapter", "completed_at", "total_questions", "correct_answers", "percentage"]
@@ -31,6 +32,10 @@ def view_past_scores():
     chapters = []
     for result in results:
         chapter = result["chapter"]
+        if chapter not in chapters:
+            chapters.append(chapter)
+
+    for chapter in load_flashcard():
         if chapter not in chapters:
             chapters.append(chapter)
 
