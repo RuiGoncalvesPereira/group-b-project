@@ -37,8 +37,10 @@ def load_flashcard(filename=Path("./data/flashcards.csv")):
                 chapter, question, answer = (
                     (row[i] or "").strip() for i in ("chapter", "question", "answer")
                 )
-                if chapter and question and answer:
-                    cards.setdefault(chapter, []).append({"question": question, "answer": answer})
+                if not chapter or not question or not answer or None in row:
+                    print("Invalid flashcard data. Each row needs a chapter, question and answer.")
+                    return {}
+                cards.setdefault(chapter, []).append({"question": question, "answer": answer})
             return cards
     except (OSError) as e:
         print(f"Could not retrive flashcards {e}")
