@@ -5,6 +5,7 @@
 # =============================================
 
 import csv
+from datetime import datetime
 
 RESULTS_FILE = "data/results.csv"
 RESULT_FIELDS = ["chapter", "completed_at", "total_questions", "correct_answers", "percentage"]
@@ -79,13 +80,14 @@ def filter_results(results, selected_chapter=None):
 
 def save_result(chapter, correct, total):
     percentage = round(correct / total * 100)
+    completed_at = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
     try:
         with open(RESULTS_FILE, "a", newline="", encoding="utf-8") as file:
             writer = csv.writer(file)
             if file.tell() == 0:
                 writer.writerow(RESULT_FIELDS)
-            writer.writerow([chapter, "", total, correct, percentage])
+            writer.writerow([chapter, completed_at, total, correct, percentage])
     except OSError:
         print("Could not save result.")
 
