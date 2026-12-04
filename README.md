@@ -58,7 +58,7 @@ Acceptance criteria:
 - Given I made mistakes, when I choose to review them, then the app shows each incorrect question, my answer and the correct answer.
 - Given I made no mistakes, when I choose to review them, then the app displays "No mistakes to review."
 
-### Dayhe
+### Dahye
 
 #### 1. Choose a chapter
 
@@ -380,11 +380,11 @@ Some basic features are needed for the application to work. These are shared res
 
 ## ✅ Project Requirements
 
-The quiz is currently at the proposal stage. The following describes how the planned application will meet the three requirements in the course reference template.
+The quiz meets the three requirements in the course reference template.
 
 ### 1. Interactive App (Console Input)
 
-The learner will interact with the application through the terminal. They will be able to:
+The learner can use the terminal to:
 
 - Choose a chapter from a numbered menu.
 - Enter short answers and receive feedback.
@@ -395,7 +395,7 @@ The learner will interact with the application through the terminal. They will b
 
 ### 2. Data Validation
 
-The application will validate input before using or saving it:
+The application validates input before using or saving it:
 
 - **Menu selections:** Reject options that are not listed, display an error and let the learner try again.
 - **Flashcard fields:** Require a chapter, question and correct answer. Empty fields and fields containing only spaces will be rejected.
@@ -406,13 +406,11 @@ The application will validate input before using or saving it:
 
 ### 3. File Processing
 
-The application will read flashcards from a local file, save added or edited flashcards, and store completed quiz attempts. Saved data will remain available after restarting.
+The application reads and saves flashcards and records completed quiz attempts in local CSV files. Saved data remains available after restarting.
 
-CSV is the proposed storage format. The filenames and examples below describe the planned data files; these files have not been implemented yet.
+**Flashcard file: `data/flashcards.csv`**
 
-**Flashcard file: `flashcards.csv`**
-
-Each row will contain a chapter, question and predefined answer.
+Each row contains a chapter, question and predefined answer.
 
 ```csv
 chapter,question,answer
@@ -420,31 +418,29 @@ Geography,What is the capital of France?,Paris
 Geography,What is the capital of Portugal?,Lisbon
 ```
 
-**Results file: `results.csv`**
+**Results file: `data/results.csv`**
 
-Each completed quiz or retry will append a separate row with the chapter, completion date/time, total questions, correct answers and percentage. Existing results will be preserved.
+Each completed quiz or retry appends a separate row with the chapter, completion date/time, total questions, correct answers and percentage. Earlier results are preserved.
 
 ```csv
 chapter,completed_at,total_questions,correct_answers,percentage
-Geography,2026-10-28T14:30:00,2,1,50
-Geography,2026-10-28T14:35:00,1,1,100
+Geography,2026-10-28 14:30:00,2,1,50
+Geography,2026-10-28 14:35:00,1,1,100
 ```
 
-These example rows show a two-question quiz followed by a retry of its one incorrect answer. The CSV reader and writer will handle quoting for fields containing commas.
+These example rows show a two-question quiz followed by a retry of its one incorrect answer. The CSV reader and writer handle quoting for fields containing commas.
 
 ---
 
 ## ⚙️ Implementation
 
-The repository currently contains the project proposal and a `hello_world.py` starter script. The flashcard quiz features described above are planned and have not been implemented yet.
-
 ### Technology
 
-- Language: Python 3.x.
-- Planned interface: console application.
+- Language: Python 3.10 or newer.
+- Interface: console application.
 - Development environment: Visual Studio Code or GitHub Codespaces.
-- Planned storage: local CSV files.
-- No external packages are currently used or planned.
+- Storage: local CSV files.
+- No external packages are required.
 
 ### 📂 Repository Structure
 
@@ -452,61 +448,80 @@ Current structure:
 
 ```text
 group-b-project/
-├── hello_world.py    # starter script that prints a greeting
-├── LICENSE           # MIT license
-└── README.md         # project analysis, stories and implementation plan
+├── main.py             # main menu and entry point
+├── questions.py        # flashcard loading, chapter selection, add and edit
+├── quiz.py             # quiz attempts, answer checking, review and retry
+├── results.py          # scoring, saving attempts and viewing scores
+├── data/
+│   ├── flashcards.csv  # study material and saved flashcard changes
+│   └── results.csv     # created when the first result is saved
+├── LICENSE
+└── README.md
 ```
-
-Planned additions:
-
-```text
-main.py              # quiz application entry point
-flashcards.csv       # study material and saved flashcard changes
-results.csv          # completed attempts, created when results are saved
-```
-
-The team will update this section as the application is implemented.
 
 ### How to Run
-
-To run the existing starter script:
 
 1. Open the project folder in Visual Studio Code or GitHub Codespaces.
 2. Open a terminal in the project folder.
 3. Run:
 
    ```bash
-   python3 hello_world.py
+   python main.py
    ```
 
-Expected output:
+If your system uses `python3`, run `python3 main.py`. The app opens the main menu.
 
-```text
-hello world
+### Function Tree
+
+```mermaid
+flowchart TD
+    main["main()"] --> quiz["start_quiz()"]
+    main --> scores["view_past_scores()"]
+    main --> cards["manage_flashcards()"]
+
+    quiz --> load["load_flashcard()"]
+    quiz --> chapter["choose_chapter()"]
+    quiz --> attempt["run_attempt()"]
+    quiz --> review["review_mistakes()"]
+    attempt --> check["check_answer()"]
+    attempt --> display["show_final_score()"]
+    attempt --> save["save_result()"]
+    display --> percentage["score_percentage()"]
+    save --> percentage
+
+    scores --> load
+    scores --> filter["filter_results()"]
+    cards --> add["add_flashcard()"]
+    cards --> edit["edit_flashcard()"]
+    add --> load
+    edit --> load
+    add --> chapter
+    edit --> chapter
+    add --> confirm["confirm_save()"]
+    edit --> confirm
 ```
 
-The full quiz is not runnable yet. Its run instructions will be added when the entry point is implemented.
+**Quiz flow:** Load flashcards → choose a chapter → shuffle and check answers
+→ display and save the score → review, retry, or return to the main menu.
+A retry uses only the missed cards and saves a separate attempt.
 
 ### Libraries Used
 
-The current starter script imports no libraries. The quiz is expected to use these Python standard library modules:
+The app uses these Python standard library modules:
 
-| Module | Planned purpose |
-|--------|-----------------|
+| Module | Purpose |
+|--------|---------|
 | `csv` | Read and write flashcards and quiz results. |
 | `random` | Shuffle questions for each attempt. |
 | `datetime` | Record when an attempt was completed. |
 | `pathlib` | Work with local data-file paths. |
-
-The team will update this list to match the actual imports before final submission.
+| `pprint` | Display loaded cards when running `questions.py` directly. |
 
 ---
 
 ## 👥 Team & Contributions
 
-The following table records planned responsibilities. It will be updated with actual contributions as implementation progresses.
-
-| Name | Assigned stories | Planned contribution |
+| Name | Assigned stories | Contribution |
 |------|------------------|----------------------|
 | Marisa | US-01, US-02, US-03 | Add flashcards, calculate and display final scores, and review mistakes. |
 | Dahye | US-04, US-05, US-06 | Chapter selection, quiz progress and past-score display. |
