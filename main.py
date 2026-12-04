@@ -11,7 +11,7 @@ from results import view_past_scores
 def main():
 
     while True:
-        choice = (input("=== Flashcard Quiz ==\n1. Start Quiz\n2. View Past Scores \n3. Manage Flashcards \n4. Quit \nYour input: "))
+        choice = input("=== Flashcard Quiz ===\n1. Start Quiz\n2. View Past Scores\n3. Manage Flashcards\n4. Quit\nYour input: ").strip()
 
         match choice:
             case "1":
@@ -21,10 +21,10 @@ def main():
             case "3":
                 manage_flashcards()
             case "4":
-                print("Good bye!")
+                print("Goodbye!")
                 return
             case _:
-                print("Invalid choice")
+                print("Invalid choice.")
 
 if __name__ == "__main__":
     main()

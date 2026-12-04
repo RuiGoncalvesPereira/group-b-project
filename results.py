@@ -62,7 +62,7 @@ def view_past_scores():
                         filter_results(results, chapter)
                         break
                 else:
-                    print("Invalid choice")
+                    print("Invalid choice.")
 
 
 def filter_results(results, selected_chapter=None):
@@ -107,6 +107,6 @@ def show_final_score(correct, total):
     incorrect = total-correct
     percentage = round((correct/total)*100)
 
-    print("\n--- FINAL SCORE ---")
+    print("\n=== Final Score ===")
     print(f"Correct: {correct}/{total} ({percentage}%)")
     print(f"Incorrect: {incorrect}")

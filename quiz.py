@@ -19,7 +19,7 @@ def check_answer(answer, question_answer):
 
 
 def review_mistakes(mistakes):
-    print("\n--- REVIEW YOUR MISTAKES ---")
+    print("\n=== Review Your Mistakes ===")
     if not mistakes:
         print("No mistakes to review.")
         return
@@ -67,7 +67,7 @@ def start_quiz():
     mistakes = run_attempt(chapter, cards[chapter])
 
     while True:
-        choice = input("\n1. Review Mistakes\n2. Retry Mistakes\n3. Back\nYour input: ").strip()
+        choice = input("\n1. Review Mistakes\n2. Retry Mistakes\n3. Back to menu\nYour input: ").strip()
         if choice == "1":
             review_mistakes(mistakes)
         elif choice == "2":
