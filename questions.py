@@ -45,6 +45,7 @@ def load_flashcard(filename=FLASHCARDS_FILE):
                 cards.setdefault(chapter, []).append({"question": question, "answer": answer})
             return cards
     except FileNotFoundError:
+        print("There is no flashcard file")
         return {}
     except (OSError, UnicodeError):
         print("Could not retrieve flashcards.")
@@ -119,7 +120,7 @@ def edit_flashcard():
 
     choice = input("Enter flashcard number: ").strip()
 
-    while not choice.isdigit() or not 1 <= int(choice) <= len(cards[chapter]):
+    while not choice.isdecimal() or not 1 <= int(choice) <= len(cards[chapter]):
         print("Invalid flashcard number.")
         choice = input("Enter flashcard number: ").strip()
 
