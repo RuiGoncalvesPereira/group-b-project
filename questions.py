@@ -7,31 +7,33 @@
 import csv
 from pathlib import Path
 
-def manage_flashcards():
-    while True:
-        choice = (input("=== Manage Flashcards ==\n1. Add Flashcards\n2. Edit Flashcards \n3. Back to menu \nYour input: "))
-        match choice:
-                    case "1":
-                        add_flashcard()
-                    case "2":
-                        edit_flashcard()
-                    case "3":
-                        return
-                    case _:
-                        print("Invalid choice")
-
+FLASHCARDS_FILE = Path("data/flashcards.csv")
 Fields = ["chapter", "question", "answer"]
 
-def load_flashcard(filename=Path("./data/flashcards.csv")):
+
+def manage_flashcards():
+    while True:
+        choice = input("=== Manage Flashcards ===\n1. Add Flashcards\n2. Edit Flashcards\n3. Back to menu\nYour input: ").strip()
+        match choice:
+            case "1":
+                add_flashcard()
+            case "2":
+                edit_flashcard()
+            case "3":
+                return
+            case _:
+                print("Invalid choice.")
+
+
+def load_flashcard(filename=FLASHCARDS_FILE):
     try:
         with open(filename, newline="", encoding="utf-8") as f:
             reader = csv.DictReader(f)
             if reader.fieldnames is None:
-               print("The file is empty")
-               return {}
+                return {}
             if reader.fieldnames != Fields:
                 print("CSV needs chapter, question, and answer columns.")
-                return {}
+                return None
             cards = {}
             for row in reader:
                 chapter, question, answer = (
@@ -39,29 +41,42 @@ def load_flashcard(filename=Path("./data/flashcards.csv")):
                 )
                 if not chapter or not question or not answer or None in row:
                     print("Invalid flashcard data. Each row needs a chapter, question and answer.")
-                    return {}
+                    return None
                 cards.setdefault(chapter, []).append({"question": question, "answer": answer})
             return cards
-    except (OSError) as e:
-        print(f"Could not retrive flashcards {e}")
+    except FileNotFoundError:
         return {}
+    except (OSError, UnicodeError):
+        print("Could not retrieve flashcards.")
+        return None
 
-# Add flashcard
+
+def confirm_save():
+    print("1. Save\n2. Cancel")
+    while True:
+        choice = input("Your input: ").strip()
+        if choice in ("1", "2"):
+            return choice == "1"
+        print("Invalid choice.")
 
 def add_flashcard():
-    print("\nAdd a new flashcard")
+    print("\n=== Add a new flashcard ===")
+    cards = load_flashcard()
+    if cards is None:
+        return
 
-    chapter=input("Enter chapter: ").strip()
+    chapter = choose_chapter(list(cards), allow_new=True)
+    if chapter is None:
+        chapter = input("Enter chapter: ").strip()
+        while not chapter:
+            print("Chapter cannot be empty.")
+            chapter = input("Enter chapter: ").strip()
 
-    while chapter=="":
-        print("Chapter cannot be empty.")
-        chapter=input("Enter chapter:").strip()
-
-    question=input("Add question").strip()
+    question = input("Add question: ").strip()
 
     while question == "":
         print("Question cannot be empty.")
-        question = input("Enter question: ").strip()
+        question = input("Add question: ").strip()
 
     answer = input("Enter correct answer: ").strip()
 
@@ -69,17 +84,15 @@ def add_flashcard():
         print("Answer cannot be empty.")
         answer = input("Enter correct answer: ").strip()
 
-    confirm = input("Save flashcard? (y/n): ").strip().lower()
-    if confirm != "y":
+    if not confirm_save():
         print("Flashcard not saved.")
         return
 
-    # To save flashcard in the file
     try:
-        with open("data/flashcards.csv", "a", newline="") as file:
-            writer = csv.DictWriter(
-                file,
-                fieldnames=["chapter", "question", "answer"])
+        with FLASHCARDS_FILE.open("a", newline="", encoding="utf-8") as file:
+            writer = csv.DictWriter(file, fieldnames=Fields)
+            if file.tell() == 0:
+                writer.writeheader()
 
             writer.writerow({
                 "chapter": chapter,
@@ -90,7 +103,7 @@ def add_flashcard():
     except OSError:
         print("Could not save flashcard.")
 
-#Edit a flashcard
+
 def edit_flashcard():
     cards = load_flashcard()
 
@@ -98,16 +111,8 @@ def edit_flashcard():
         print("No flashcards available.")
         return
 
-    print("\nEdit a flashcard")
-
-    for chapter in cards:
-        print(chapter)
-
-    chapter = input("Enter chapter: ").strip()
-
-    while chapter not in cards:
-        print("Invalid chapter.")
-        chapter = input("Enter chapter: ").strip()
+    print("\n=== Edit a flashcard ===")
+    chapter = choose_chapter(list(cards))
 
     for number, card in enumerate(cards[chapter], start=1):
         print(f"{number}. {card['question']}")
@@ -132,9 +137,7 @@ def edit_flashcard():
         print("Answer cannot be empty.")
         answer = input("Enter new correct answer: ").strip()
 
-    confirm = input("Save changes? (y/n): ").strip().lower()
-
-    if confirm != "y":
+    if not confirm_save():
         print("Changes cancelled.")
         return
 
@@ -142,11 +145,8 @@ def edit_flashcard():
     card["answer"] = answer
 
     try:
-        with open("data/flashcards.csv", "w", newline="", encoding="utf-8") as file:
-            writer = csv.DictWriter(
-                file,
-                fieldnames=["chapter", "question", "answer"]
-            )
+        with FLASHCARDS_FILE.open("w", newline="", encoding="utf-8") as file:
+            writer = csv.DictWriter(file, fieldnames=Fields)
             writer.writeheader()
 
             for chapter in cards:
@@ -167,36 +167,21 @@ def edit_flashcard():
 # created on Mon/30/11/2026
 # ======================================
 
-def choose_flashcards(flashcards):
-    chapters = []
-    for card in flashcards:
-        chapter = card['chapter']
-        if chapter not in chapters:
-            chapters.append(chapter)
-        if len(chapters) == 0:
-            print('No chapters available.')
-            return
+def choose_chapter(chapters, *, allow_new=False):
+    options = dict(enumerate(chapters, start=1))
+    if allow_new:
+        options[len(chapters) + 1] = None
 
-# Choose a valid chapter
-def choose_chapter(chapters):
-    print('Choose a chapter:')
-    for i in range(len(chapters)):
-        print(f'{i + 1}. {chapters[i]}')
+    print("Choose a chapter:")
+    for number, chapter in options.items():
+        label = "New chapter" if chapter is None else chapter
+        print(f"{number}. {label}")
     while True:
-        choice = input('Chapter number: ').strip()
-        for i in range(len(chapters)):
-            if choice == str(i + 1):
-                return chapters[i]
-        print('Invalid selection. Please try again')
-
-# Select only the chosen chapter
-
-def get_chapter_cards(flashcards, chapter):
-    selected = []
-    for card in flashcards:
-        if card['chapter'] == chapter:
-            selected.append(card)
-    return selected
+        choice = input("Chapter number: ").strip()
+        for number, chapter in options.items():
+            if choice == str(number):
+                return chapter
+        print("Invalid selection. Please try again.")
 
 
 if __name__ == "__main__":

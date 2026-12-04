@@ -35,7 +35,7 @@ def view_past_scores():
         if chapter not in chapters:
             chapters.append(chapter)
 
-    for chapter in load_flashcard():
+    for chapter in load_flashcard() or {}:
         if chapter not in chapters:
             chapters.append(chapter)
 
