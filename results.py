@@ -1,21 +1,28 @@
 # =============================================
 # results.py
-# Author(s): Rui Goncalves Pereira
-# Created on Sun 22.11.2026
+# Authors: Amanuel Isaak, Dahye Kim, Marisa Kiener,
+#          Rui Gonçalves Pereira
+# Created: 2026-11-11
 # =============================================
 
 import csv
 from datetime import datetime
+
 from questions import load_flashcard
 
 RESULTS_FILE = "data/results.csv"
-RESULT_FIELDS = ["chapter", "completed_at", "total_questions", "correct_answers", "percentage"]
+RESULT_FIELDS = [
+    "chapter", "completed_at", "total_questions", "correct_answers",
+    "percentage",
+]
+
 
 def view_past_scores():
+    """Show saved scores and let the user filter them by chapter."""
     try:
         with open(RESULTS_FILE, newline="", encoding="utf-8") as file:
             reader = csv.DictReader(file)
-            if reader.fieldnames is not None and reader.fieldnames != RESULT_FIELDS:
+            if reader.fieldnames not in (None, RESULT_FIELDS):
                 print("Could not read results.")
                 return
             results = list(reader)
@@ -66,6 +73,7 @@ def view_past_scores():
 
 
 def filter_results(results, selected_chapter=None):
+    """Display matching scores, starting with the most recent."""
     filtered_results = []
 
     for result in reversed(results):
@@ -81,10 +89,20 @@ def filter_results(results, selected_chapter=None):
         date_time = result["completed_at"]
         if date_time:
             chapter = f"{chapter} | {date_time}"
-        print(f"{chapter} | {result['correct_answers']}/{result['total_questions']} correct | {result['percentage']}%")
+        print(
+            f"{chapter} | {result['correct_answers']}/"
+            f"{result['total_questions']} correct | {result['percentage']}%"
+        )
+
+
+def score_percentage(correct, total):
+    """Return the rounded percentage of correct answers."""
+    return round(correct / total * 100)
+
 
 def save_result(chapter, correct, total):
-    percentage = round(correct / total * 100)
+    """Append a completed quiz attempt to the results CSV."""
+    percentage = score_percentage(correct, total)
     completed_at = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
     try:
@@ -92,20 +110,21 @@ def save_result(chapter, correct, total):
             writer = csv.writer(file)
             if file.tell() == 0:
                 writer.writerow(RESULT_FIELDS)
-            writer.writerow([chapter, completed_at, total, correct, percentage])
+            writer.writerow([
+                chapter, completed_at, total, correct, percentage,
+            ])
     except OSError:
         print("Could not save result.")
 
 
-# show final score
 def show_final_score(correct, total):
-
+    """Display the number of correct and incorrect answers."""
     if total == 0:
         print("No questions were answered.")
         return
 
-    incorrect = total-correct
-    percentage = round((correct/total)*100)
+    incorrect = total - correct
+    percentage = score_percentage(correct, total)
 
     print("\n=== Final Score ===")
     print(f"Correct: {correct}/{total} ({percentage}%)")

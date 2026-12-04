@@ -1,7 +1,8 @@
 # =============================================
 # quiz.py
-# Author(s): Rui Goncalves Pereira
-# Created on Tue 17/11/2026
+# Authors: Amanuel Isaak, Dahye Kim, Marisa Kiener,
+#          Rui Gonçalves Pereira
+# Created: 2026-11-11
 # =============================================
 
 from random import shuffle
@@ -11,6 +12,7 @@ from results import save_result, show_final_score
 
 
 def check_answer(answer, question_answer):
+    """Print answer feedback and return 1 for a correct answer or 0."""
     if answer.strip().lower() != question_answer.strip().lower():
         print(f"Incorrect!\nCorrect answer: {question_answer}")
         return 0
@@ -19,6 +21,7 @@ def check_answer(answer, question_answer):
 
 
 def review_mistakes(mistakes):
+    """Show each missed question with the given and correct answers."""
     print("\n=== Review Your Mistakes ===")
     if not mistakes:
         print("No mistakes to review.")
@@ -31,6 +34,7 @@ def review_mistakes(mistakes):
 
 
 def run_attempt(chapter, cards):
+    """Run one attempt, save its score and return missed cards."""
     questions = list(cards)
     shuffle(questions)
     mistakes = []
@@ -58,6 +62,7 @@ def run_attempt(chapter, cards):
 
 
 def start_quiz():
+    """Run a chapter quiz and offer to review or retry missed cards."""
     cards = load_flashcard()
     if not cards:
         print("No questions are available.")
@@ -67,7 +72,12 @@ def start_quiz():
     mistakes = run_attempt(chapter, cards[chapter])
 
     while True:
-        choice = input("\n1. Review Mistakes\n2. Retry Mistakes\n3. Back to menu\nYour input: ").strip()
+        choice = input(
+            "\n1. Review Mistakes\n"
+            "2. Retry Mistakes\n"
+            "3. Back to menu\n"
+            "Your input: "
+        ).strip()
         if choice == "1":
             review_mistakes(mistakes)
         elif choice == "2":
